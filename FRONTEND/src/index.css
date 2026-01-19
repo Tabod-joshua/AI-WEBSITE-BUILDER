@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Outfit', system-ui, sans-serif;
+
+    --color-gray-950: #0a0a0a;
+    --color-gray-900: #121212;
+    --color-gray-850: #1a1a1a;
+    --color-gray-800: #262626;
+
+    --color-accent-500: #6366f1;
+    /* Indigo */
+    --color-accent-600: #4f46e5;
+
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+    body {
+        @apply bg-gray-950 text-gray-200 font-sans antialiased selection:bg-accent-500/30 selection:text-white;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-display tracking-tight text-white;
+    }
+}
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-gray-900/40 backdrop-blur-2xl border border-white/5 shadow-2xl;
+    }
+
+    .glass-button {
+        @apply bg-white/5 hover:bg-white/10 border border-white/5 text-gray-300 hover:text-white transition-all duration-200;
+    }
+
+    .input-glow:focus-within {
+        @apply ring-1 ring-accent-500/50 shadow-[0_0_30px_-5px_var(--color-accent-500)] transition-all duration-300;
+    }
+
+    .bg-grid-pattern {
+        background-image: linear-gradient(to right, #ffffff05 1px, transparent 1px),
+            linear-gradient(to bottom, #ffffff05 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
